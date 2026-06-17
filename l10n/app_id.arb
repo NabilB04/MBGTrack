@@ -1,0 +1,16 @@
+{
+  "@@locale": "id",
+  "appName": "MBGTrack",
+  "@appName": {
+    "description": "Application brand name."
+  },
+  "splashTagline": "Setiap porsi tercatat. Setiap anak terverifikasi.",
+  "@splashTagline": {
+    "description": "Tagline shown on the splash screen."
+  },
+  "actionRetry": "Coba lagi",
+  "actionCancel": "Batal",
+  "actionContinue": "Lanjut",
+  "actionSignIn": "Masuk",
+  "actionSignOut": "Keluar"
+}

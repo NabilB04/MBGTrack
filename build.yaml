@@ -1,0 +1,28 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          map: true
+          when: true
+          copy_with: true
+          equal: true
+      json_serializable:
+        options:
+          explicit_to_json: true
+          field_rename: snake
+          include_if_null: false
+      riverpod_generator:
+        options:
+          provider_family_name: family
+      go_router_builder:
+        options:
+          generate_replacement_locations: true
+
+global_options:
+  freezed:freezed:
+    runs_before:
+      - json_serializable:json_serializable
+  json_serializable:json_serializable:
+    runs_before:
+      - riverpod_generator:riverpod_generator

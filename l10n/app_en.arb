@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appName": "MBGTrack",
+  "splashTagline": "Every meal counted. Every child verified.",
+  "actionRetry": "Retry",
+  "actionCancel": "Cancel",
+  "actionContinue": "Continue",
+  "actionSignIn": "Sign in",
+  "actionSignOut": "Sign out"
+}

@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// MBGTrack — Cloud Storage Security Rules (Phase 1 scaffold)
+// Default-deny posture. Per-bucket-path rules will be authored alongside each
+// feature that uploads media (cooking scans, distribution handover signatures,
+// feedback photos, etc.) — see plans/architecture.md §7.5 + §8.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasAppCheck() {
+      return request.app != null;
+    }
+
+    function tokenOrgPath() {
+      return isSignedIn() ? request.auth.token.orgPath : null;
+    }
+
+    // Default deny — explicit allow rules are added per feature.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,135 @@
+name: mbgtrack
+description: "MBGTrack — Makan Bergizi Gratis Monitoring Platform. National-scale Flutter client."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management & DI
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Routing
+  go_router: ^14.2.0
+
+  # Models & immutability
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+  equatable: ^2.0.5
+
+  # Functional error handling
+  dartz: ^0.10.1
+
+  # Firebase platform
+  firebase_core: ^3.3.0
+  firebase_auth: ^5.1.4
+  cloud_firestore: ^5.2.1
+  firebase_storage: ^12.1.3
+  cloud_functions: ^5.1.3
+  firebase_messaging: ^15.0.4
+  firebase_remote_config: ^5.1.3
+  firebase_crashlytics: ^4.0.4
+  firebase_performance: ^0.10.0+8
+  firebase_analytics: ^11.2.1
+  firebase_app_check: ^0.3.1+4
+  firebase_database: ^11.0.4
+  firebase_ml_model_downloader: ^0.3.1+4
+
+  # Networking (non-Firebase HTTP, e.g., gov SSO)
+  dio: ^5.5.0+1
+  connectivity_plus: ^6.0.3
+
+  # Local persistence
+  # TODO(phase-5): Re-introduce Isar (likely `isar_community`) when offline
+  # sync lands. The original `isar` 3.x packages are unmaintained and pin
+  # an analyzer < 6.0 that conflicts with freezed >= 2.5.3. Tracking in
+  # plans/architecture.md §11 (Sync Engine).
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.2.3
+  path_provider: ^2.1.4
+
+  # Background work & notifications
+  # workmanager 0.5.x relied on Flutter's v1 plugin embedding (ShimPluginRegistry,
+  # PluginRegistrantCallback, etc.) which Flutter 3.27 removed. 0.9.x is the
+  # current line that compiles against the v2 embedding.
+  workmanager: ^0.9.0
+  flutter_local_notifications: ^17.2.2
+
+  # Crypto
+  cryptography: ^2.7.0
+  crypto: ^3.0.3
+
+  # Device & platform services
+  geolocator: ^12.0.0
+  permission_handler: ^11.3.1
+  local_auth: ^2.3.0
+  device_info_plus: ^10.1.2
+  package_info_plus: ^8.0.2
+
+  # UI helpers
+  intl: ^0.20.0
+  cached_network_image: ^3.4.0
+  flutter_svg: ^2.0.10+1
+  shimmer: ^3.0.0
+
+  # Logging
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+  # Lints
+  very_good_analysis: ^6.0.0
+
+  # Codegen
+  build_runner: ^2.4.11
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.2
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.13
+  go_router_builder: ^2.7.1
+  # TODO(phase-5): isar_generator returns alongside the runtime package.
+
+  # Testing
+  mocktail: ^1.0.4
+  golden_toolkit: ^0.15.0
+  fake_cloud_firestore: ^3.0.3
+  firebase_auth_mocks: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # TODO(phase-4): Re-enable asset bundles + Inter font once we ship the
+  # actual files under assets/. Phase 1 declared the directories before the
+  # files existed, which broke `flutter test`'s asset-bundle step.
+  # assets:
+  #   - assets/images/
+  #   - assets/icons/
+  #   - assets/lottie/
+  #   - assets/ml/
+  #
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700

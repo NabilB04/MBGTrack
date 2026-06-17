@@ -1,0 +1,10 @@
+{
+  "projects": {
+    "default": "mbgtrack-dev",
+    "dev": "mbgtrack-dev",
+    "staging": "mbgtrack-staging",
+    "prod": "mbgtrack-prod"
+  },
+  "targets": {},
+  "etags": {}
+}

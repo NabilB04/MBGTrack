@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// MBGTrack — Firestore Security Rules
+// Default-deny posture. Per-collection rules are authored alongside each
+// feature's data layer (see plans/architecture.md §8).
+//
+// Phase 2 (Authentication) opens read-only access to:
+//   /users/{uid}                    — only the doc owner may read.
+//   /roleAssignments/{id}           — only the assignee may read theirs.
+// All writes are routed through Cloud Functions gatekeepers per §8.3.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------
+    // Helper functions.
+    // ---------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasAppCheck() {
+      return request.app != null;
+    }
+
+    function uid() {
+      return isSignedIn() ? request.auth.uid : null;
+    }
+
+    function tokenOrgPath() {
+      return isSignedIn() ? request.auth.token.orgPath : null;
+    }
+
+    function tokenRole() {
+      return isSignedIn() ? request.auth.token.role : null;
+    }
+
+    // ---------------------------------------------------------------
+    // /users/{userId}
+    // Owner-read only. Any field updates flow through callable
+    // functions (provisionUser, updateProfile, ...). See §6.1.
+    // ---------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if isSignedIn() && hasAppCheck() && uid() == userId;
+      allow write: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // /roleAssignments/{id}
+    // The assignee may read their own assignments so the client can
+    // hydrate AuthSession (see auth_repository_impl.dart). Grants /
+    // revocations are server-side only via grantRole / revokeRole
+    // callables.
+    // ---------------------------------------------------------------
+    match /roleAssignments/{id} {
+      allow read: if isSignedIn()
+                    && hasAppCheck()
+                    && resource.data.userId == uid();
+      allow write: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // Default deny — every other collection must be allow-listed
+    // explicitly in its own match block when its feature is delivered.
+    // ---------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
